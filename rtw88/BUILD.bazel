@@ -1,0 +1,76 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+
+# rtw88 sources imported from Android common at
+# 6edd392d7341618393a88fadacfd4b2f65854e4e (drivers/net/wireless/realtek/rtw88).
+# Built out of tree because the in-tree build needs _bcd2bin(), which the
+# prebuilt GKI Image does not export (see the local rtw_bcd2bin() in phy.c).
+# Update the snapshot when changing the target GKI release.
+
+_KERNEL_BUILD = "//common-modules/xen-virtual-device:xen_virtual_device_aarch64"
+
+_VISIBILITY = ["//common-modules/xen-virtual-device:__pkg__"]
+
+filegroup(
+    name = "headers",
+    srcs = glob(["*.h"]),
+)
+
+ddk_module(
+    name = "rtw88_core",
+    srcs = [
+        "bf.c", "coex.c", "debug.c", "efuse.c", "fw.c", "mac.c", "mac80211.c",
+        "main.c", "phy.c", "ps.c", "regd.c", "rx.c", "sar.c", "sec.c", "tx.c",
+        "util.c", "wow.c",
+        ":headers",
+    ],
+    out = "rtw88_core.ko",
+    includes = ["."],
+    kernel_build = _KERNEL_BUILD,
+    visibility = _VISIBILITY,
+    deps = ["//common:all_headers_aarch64"],
+)
+
+ddk_module(
+    name = "rtw88_usb",
+    srcs = ["usb.c", ":headers"],
+    out = "rtw88_usb.ko",
+    includes = ["."],
+    kernel_build = _KERNEL_BUILD,
+    visibility = _VISIBILITY,
+    deps = [":rtw88_core", "//common:all_headers_aarch64"],
+)
+
+ddk_module(
+    name = "rtw88_88xxa",
+    srcs = ["rtw88xxa.c", ":headers"],
+    out = "rtw88_88xxa.ko",
+    includes = ["."],
+    kernel_build = _KERNEL_BUILD,
+    visibility = _VISIBILITY,
+    deps = [":rtw88_core", "//common:all_headers_aarch64"],
+)
+
+ddk_module(
+    name = "rtw88_8821a",
+    srcs = ["rtw8821a.c", "rtw8821a_table.c", ":headers"],
+    out = "rtw88_8821a.ko",
+    includes = ["."],
+    kernel_build = _KERNEL_BUILD,
+    visibility = _VISIBILITY,
+    deps = [":rtw88_88xxa", ":rtw88_core", "//common:all_headers_aarch64"],
+)
+
+ddk_module(
+    name = "rtw88_8821au",
+    srcs = ["rtw8821au.c", ":headers"],
+    out = "rtw88_8821au.ko",
+    includes = ["."],
+    kernel_build = _KERNEL_BUILD,
+    visibility = _VISIBILITY,
+    deps = [
+        ":rtw88_8821a",
+        ":rtw88_core",
+        ":rtw88_usb",
+        "//common:all_headers_aarch64",
+    ],
+)
