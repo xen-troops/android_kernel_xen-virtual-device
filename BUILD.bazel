@@ -220,9 +220,7 @@ _IMPLICIT_MODULES = [
     "vcan.ko",
     "vcpu_stall_detector.ko",
     "virt_wifi.ko",
-    "virtual-cpufreq.ko",
     "wwan.ko",
-    "xen-pciback.ko",
     "zram.ko",
     "zsmalloc.ko",
     "thunderbolt.ko",
@@ -235,15 +233,10 @@ _IMPLICIT_MODULES = [
 kernel_build(
     name = "xen_virtual_device_aarch64",
     srcs = [":xen_virtual_device_aarch64_common_sources"],
+    base_kernel = "//common:kernel_aarch64",
     defconfig = "//common:arch/arm64/configs/gki_defconfig",
-    check_defconfig = "disabled",
-    outs = [
-        "System.map",
-        "arch/arm64/boot/Image",
-        ".config",
-    ],
+    outs = [],
     make_goals = [
-        "Image",
         "modules",
     ],
     makefile = "//common:Makefile",
@@ -260,6 +253,7 @@ kernel_build(
         "//modules:__subpackages__",
         "//common-modules:__subpackages__",
     ],
+    collect_unstripped_modules = True,
 )
 
 kernel_module_group(
