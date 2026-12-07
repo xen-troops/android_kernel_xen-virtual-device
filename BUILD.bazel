@@ -260,7 +260,6 @@ kernel_module_group(
     name = "xen_virtual_device_aarch64_external_modules",
     srcs = [
         "//common-modules/xen-virtual-device/dma_buf_cma_heap:dma_buf_cma_heap",
-        "//modules/imagination/ddk/rogue_km:pvrsrvkm",
         "//modules/renesas/disfwk_fe:disfwk_fe",
         "//modules/renesas/rcar-mfis:rcar_mfis",
         "//modules/renesas/rcar_gen5_rproc:rcar_gen5_rproc",
