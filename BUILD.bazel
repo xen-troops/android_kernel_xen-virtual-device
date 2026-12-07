@@ -262,7 +262,6 @@ kernel_module_group(
         "//common-modules/xen-virtual-device/dma_buf_cma_heap:dma_buf_cma_heap",
         "//modules/renesas/disfwk_fe:disfwk_fe",
         "//modules/renesas/rcar-mfis:rcar_mfis",
-        "//modules/renesas/rcar_gen5_rproc:rcar_gen5_rproc",
         "//modules/renesas/pcie6_rcar_gen5_host:pcie6_rcar_gen5_host",
         "//modules/renesas/camfwk_fe:camfwk_fe",
     ],
