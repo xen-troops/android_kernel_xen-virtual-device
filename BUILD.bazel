@@ -85,8 +85,6 @@ _VIRT_COMMON_MODULES = [
     "virtio_snd.ko",
     "vivid.ko",
     "vmw_vsock_virtio_transport.ko",
-    "xen-gntalloc.ko",
-    "xen-gntdev.ko",
 ]
 
 # Architecture-specific in-tree modules.
@@ -222,9 +220,7 @@ _IMPLICIT_MODULES = [
     "vcan.ko",
     "vcpu_stall_detector.ko",
     "virt_wifi.ko",
-    "virtual-cpufreq.ko",
     "wwan.ko",
-    "xen-pciback.ko",
     "zram.ko",
     "zsmalloc.ko",
     "thunderbolt.ko",
@@ -237,15 +233,10 @@ _IMPLICIT_MODULES = [
 kernel_build(
     name = "xen_virtual_device_aarch64",
     srcs = [":xen_virtual_device_aarch64_common_sources"],
+    base_kernel = "//common:kernel_aarch64",
     defconfig = "//common:arch/arm64/configs/gki_defconfig",
-    check_defconfig = "disabled",
-    outs = [
-        "System.map",
-        "arch/arm64/boot/Image",
-        ".config",
-    ],
+    outs = [],
     make_goals = [
-        "Image",
         "modules",
     ],
     makefile = "//common:Makefile",
@@ -262,19 +253,17 @@ kernel_build(
         "//modules:__subpackages__",
         "//common-modules:__subpackages__",
     ],
+    collect_unstripped_modules = True,
 )
 
 kernel_module_group(
     name = "xen_virtual_device_aarch64_external_modules",
     srcs = [
         "//common-modules/xen-virtual-device/dma_buf_cma_heap:dma_buf_cma_heap",
-        "//modules/imagination/ddk/rogue_km:pvrsrvkm",
         "//modules/renesas/disfwk_fe:disfwk_fe",
         "//modules/renesas/rcar-mfis:rcar_mfis",
-        "//modules/renesas/rcar_gen5_rproc:rcar_gen5_rproc",
         "//modules/renesas/pcie6_rcar_gen5_host:pcie6_rcar_gen5_host",
         "//modules/renesas/camfwk_fe:camfwk_fe",
-        "//modules/renesas/virtio-media:virtio_media",
     ],
 )
 
@@ -300,6 +289,7 @@ pkg_files(
         ":xen_virtual_device_aarch64",
         ":xen_virtual_device_aarch64_merged_kernel_uapi_headers",
         ":xen_virtual_device_aarch64_modules_install",
+        "//common:kernel_aarch64",
     ],
     strip_prefix = strip_prefix.files_only(),
     visibility = ["//visibility:private"],
