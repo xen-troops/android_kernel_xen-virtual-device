@@ -289,6 +289,7 @@ pkg_files(
         ":xen_virtual_device_aarch64",
         ":xen_virtual_device_aarch64_merged_kernel_uapi_headers",
         ":xen_virtual_device_aarch64_modules_install",
+        "//common:kernel_aarch64",
     ],
     strip_prefix = strip_prefix.files_only(),
     visibility = ["//visibility:private"],
