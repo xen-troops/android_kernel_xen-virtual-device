@@ -85,8 +85,6 @@ _VIRT_COMMON_MODULES = [
     "virtio_snd.ko",
     "vivid.ko",
     "vmw_vsock_virtio_transport.ko",
-    "xen-gntalloc.ko",
-    "xen-gntdev.ko",
 ]
 
 # Architecture-specific in-tree modules.
@@ -224,7 +222,6 @@ _IMPLICIT_MODULES = [
     "virt_wifi.ko",
     "virtual-cpufreq.ko",
     "wwan.ko",
-    "xen-pciback.ko",
     "zram.ko",
     "zsmalloc.ko",
     "thunderbolt.ko",
