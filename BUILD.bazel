@@ -258,6 +258,7 @@ kernel_build(
         "//modules:__subpackages__",
         "//common-modules:__subpackages__",
     ],
+    collect_unstripped_modules = True,
 )
 
 kernel_module_group(
