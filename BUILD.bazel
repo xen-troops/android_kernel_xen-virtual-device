@@ -220,7 +220,6 @@ _IMPLICIT_MODULES = [
     "vcan.ko",
     "vcpu_stall_detector.ko",
     "virt_wifi.ko",
-    "virtual-cpufreq.ko",
     "wwan.ko",
     "zram.ko",
     "zsmalloc.ko",
