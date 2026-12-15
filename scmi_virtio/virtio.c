@@ -28,7 +28,7 @@
 #include <uapi/linux/virtio_ids.h>
 #include <uapi/linux/virtio_scmi.h>
 
-#include "../common.h"
+#include "scmi_virtio_msg.h"
 
 #define VIRTIO_MAX_RX_TIMEOUT_MS	60000
 #define VIRTIO_SCMI_MAX_MSG_SIZE 128 /* Value may be increased. */
@@ -300,7 +300,7 @@ static void scmi_vio_complete_cb(struct virtqueue *vqueue)
 		if (msg) {
 			msg->rx_len = length;
 			core->rx_callback(vioch->cinfo,
-					  core->msg->read_header(msg->input),
+					  scmi_virtio_msg_ops(core)->read_header(msg->input),
 					  msg);
 
 			scmi_finalize_message(vioch, msg);
@@ -346,7 +346,7 @@ static void scmi_vio_deferred_tx_worker(struct work_struct *work)
 		 */
 		if (msg->poll_status == VIO_MSG_NOT_POLLED)
 			core->rx_callback(vioch->cinfo,
-					  core->msg->read_header(msg->input),
+					  scmi_virtio_msg_ops(core)->read_header(msg->input),
 					  msg);
 
 		/* Free the processed message once done */
@@ -499,10 +499,10 @@ static int virtio_send_message(struct scmi_chan_info *cinfo,
 		return -EBUSY;
 	}
 
-	core->msg->tx_prepare(msg->request, xfer);
+	scmi_virtio_msg_ops(core)->tx_prepare(msg->request, xfer);
 
-	sg_init_one(&sg_out, msg->request, core->msg->command_size(xfer));
-	sg_init_one(&sg_in, msg->input, core->msg->response_size(xfer));
+	sg_init_one(&sg_out, msg->request, scmi_virtio_msg_ops(core)->command_size(xfer));
+	sg_init_one(&sg_in, msg->input, scmi_virtio_msg_ops(core)->response_size(xfer));
 
 	spin_lock_irqsave(&vioch->lock, flags);
 
@@ -549,7 +549,7 @@ static void virtio_fetch_response(struct scmi_chan_info *cinfo,
 	struct scmi_vio_msg *msg = xfer->priv;
 
 	if (msg)
-		core->msg->fetch_response(msg->input, msg->rx_len, xfer);
+		scmi_virtio_msg_ops(core)->fetch_response(msg->input, msg->rx_len, xfer);
 }
 
 static void virtio_fetch_notification(struct scmi_chan_info *cinfo,
@@ -558,7 +558,7 @@ static void virtio_fetch_notification(struct scmi_chan_info *cinfo,
 	struct scmi_vio_msg *msg = xfer->priv;
 
 	if (msg)
-		core->msg->fetch_notification(msg->input, msg->rx_len,
+		scmi_virtio_msg_ops(core)->fetch_notification(msg->input, msg->rx_len,
 					      max_len, xfer);
 }
 
