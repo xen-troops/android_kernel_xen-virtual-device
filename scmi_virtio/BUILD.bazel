@@ -1,0 +1,21 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+
+# SCMI sources imported from Android common at
+# 6edd392d7341618393a88fadacfd4b2f65854e4e.
+# Update the snapshot when changing the target GKI release.
+ddk_module(
+    name = "scmi_transport_virtio",
+    srcs = [
+        "common.h",
+        "msg.c",
+        "notify.h",
+        "protocols.h",
+        "scmi_virtio_msg.h",
+        "virtio.c",
+    ],
+    out = "scmi_transport_virtio.ko",
+    includes = ["."],
+    kernel_build = "//common-modules/xen-virtual-device:xen_virtual_device_aarch64",
+    visibility = ["//common-modules/xen-virtual-device:__pkg__"],
+    deps = ["//common:all_headers_aarch64"],
+)
